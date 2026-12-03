@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" class="terra-theme-horizon">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Earthdata Conductor — Connect to the MCP Server</title>
+    <meta
+      name="description"
+      content="Connect your AI assistant to NASA Earthdata Conductor via the Model Context Protocol (MCP)."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@nasa-terra/components@0.1.0-next.0/cdn/themes/horizon.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@nasa-terra/components@0.1.0-next.0/cdn/terra-ui-components-autoloader.js"
+    ></script>
+  </head>
+  <body>
+    <!-- Top Google Survey Banner -->
+    <terra-banner open variant="primary">
+      <div class="survey-banner-content">
+        <span data-survey-banner-text>
+          Testing Earthdata Conductor? Share your feedback in our quick 2-minute
+          survey.
+        </span>
+        <a
+          class="survey-banner-link"
+          data-survey-link
+          href="https://docs.google.com/forms/d/e/YOUR-SURVEY-ID/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-survey-cta-label>Take the Google Survey</span>
+          <terra-icon
+            name="outline-arrow-top-right-on-square"
+            library="heroicons"
+            font-size="0.95rem"
+          ></terra-icon>
+        </a>
+      </div>
+    </terra-banner>
+
+    <!-- Horizon Site Header -->
+    <terra-site-header site-name="Earthdata Conductor">
+      <div slot="right">
+        <terra-button
+          variant="primary"
+          size="small"
+          data-survey-link
+          href="https://docs.google.com/forms/d/e/YOUR-SURVEY-ID/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-survey-cta-label>Take the Google Survey</span>
+          <terra-icon
+            slot="suffix"
+            name="outline-arrow-top-right-on-square"
+            library="heroicons"
+          ></terra-icon>
+        </terra-button>
+      </div>
+    </terra-site-header>
+
+    <main class="page-main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-eyebrow">
+          <terra-badge variant="primary" pill>NASA Earthdata MCP</terra-badge>
+        </div>
+        <h1>Connect Earthdata Conductor to your AI assistant</h1>
+        <p class="hero-subtitle">
+          Search NASA Earth science datasets, browse granules, plot time series
+          and maps, and launch Python notebooks directly inside ChatGPT, Claude,
+          or any MCP-compatible client.
+        </p>
+      </section>
+
+      <!-- MCP Server URL -->
+      <terra-card class="endpoint-card">
+        <span class="endpoint-label">MCP Server Endpoint URL</span>
+        <div class="endpoint-row">
+          <code id="mcp-server-url" class="endpoint-url" data-mcp-url>
+            https://YOUR-SERVER-URL/mcp
+          </code>
+          <terra-button
+            variant="primary"
+            size="medium"
+            data-copy-target="#mcp-server-url"
+          >
+            <terra-icon
+              slot="prefix"
+              name="outline-clipboard-document"
+              library="heroicons"
+            ></terra-icon>
+            <span data-copy-label>Copy URL</span>
+          </terra-button>
+        </div>
+        <p class="endpoint-hint">
+          Copy this URL and paste it into your MCP client using the steps below.
+        </p>
+      </terra-card>
+
+      <!-- Connection Instructions -->
+      <terra-card class="section-card">
+        <h2 class="section-title">How to connect</h2>
+        <terra-tabs>
+          <terra-tab slot="nav" panel="chatgpt" active>ChatGPT</terra-tab>
+          <terra-tab slot="nav" panel="claude">Claude</terra-tab>
+          <terra-tab slot="nav" panel="json">Cursor / VS Code / JSON</terra-tab>
+
+          <terra-tab-panel name="chatgpt" active>
+            <ol class="steps-list">
+              <li>
+                Open <strong>ChatGPT</strong> and go to
+                <strong>Settings &rarr; Apps &amp; Connectors</strong>.
+              </li>
+              <li>
+                Enable <strong>Developer mode</strong> (under Advanced settings)
+                if it is not already enabled.
+              </li>
+              <li>
+                Click <strong>Create</strong> (or <strong>Add connector</strong>),
+                give it the name <code>Earthdata Conductor</code>, and paste the
+                <strong>MCP Server Endpoint URL</strong> above.
+              </li>
+              <li>
+                Save the connector, then start a new chat and enable
+                <strong>Earthdata Conductor</strong> from the tools menu.
+              </li>
+            </ol>
+          </terra-tab-panel>
+
+          <terra-tab-panel name="claude">
+            <ol class="steps-list">
+              <li>
+                <strong>Claude.ai / Claude Desktop:</strong> Open
+                <strong>Settings &rarr; Connectors &rarr; Add custom connector</strong>,
+                name it <code>Earthdata Conductor</code>, and paste the
+                <strong>MCP Server Endpoint URL</strong> above.
+              </li>
+              <li>
+                <strong>Claude Code CLI:</strong> Run the command below in your
+                terminal:
+              </li>
+            </ol>
+            <div class="code-block-wrapper">
+              <pre
+                id="claude-cli-snippet"
+                class="code-block"
+                data-claude-cli
+              >claude mcp add --transport http earthdata-conductor https://YOUR-SERVER-URL/mcp</pre>
+              <terra-button
+                class="code-copy-btn"
+                variant="default"
+                size="small"
+                data-copy-target="#claude-cli-snippet"
+              >
+                <span data-copy-label>Copy</span>
+              </terra-button>
+            </div>
+          </terra-tab-panel>
+
+          <terra-tab-panel name="json">
+            <p class="endpoint-hint">
+              Add this entry to your client's MCP configuration file (such as
+              <code>.cursor/mcp.json</code> or VS Code MCP settings):
+            </p>
+            <div class="code-block-wrapper">
+              <pre id="mcp-json-snippet" class="code-block" data-mcp-json>{
+  "mcpServers": {
+    "earthdata-conductor": {
+      "url": "https://YOUR-SERVER-URL/mcp"
+    }
+  }
+}</pre>
+              <terra-button
+                class="code-copy-btn"
+                variant="default"
+                size="small"
+                data-copy-target="#mcp-json-snippet"
+              >
+                <span data-copy-label>Copy</span>
+              </terra-button>
+            </div>
+          </terra-tab-panel>
+        </terra-tabs>
+      </terra-card>
+
+      <!-- Try Asking -->
+      <terra-card class="section-card">
+        <h2 class="section-title">Example prompts to try</h2>
+        <div class="prompts-grid">
+          <div class="prompt-item">
+            "Find NASA precipitation datasets over Virginia for 2024."
+          </div>
+          <div class="prompt-item">
+            "Show a time-series plot of surface temperature over California last
+            summer."
+          </div>
+          <div class="prompt-item">
+            "Show active fire detections in Oregon over the past 24 hours."
+          </div>
+          <div class="prompt-item">
+            "Open my workflow in a runnable Python notebook."
+          </div>
+        </div>
+      </terra-card>
+
+      <terra-divider></terra-divider>
+
+      <!-- Footer -->
+      <footer class="page-footer">
+        <span>NASA Earthdata Conductor &middot; Built with Terra UI</span>
+        <div class="footer-links">
+          <a
+            href="https://www.earthdata.nasa.gov/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            NASA Earthdata
+          </a>
+          <a
+            data-survey-link
+            href="https://docs.google.com/forms/d/e/YOUR-SURVEY-ID/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Feedback Survey
+          </a>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
