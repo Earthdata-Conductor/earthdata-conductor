@@ -1,64 +1,12 @@
 import { LANDING_CONFIG } from "./config.js";
 
 /**
- * Builds the standard remote MCP JSON configuration snippet for clients
- * such as Cursor, VS Code, and generic MCP hosts.
- */
-export function buildMcpJsonConfig(
-  mcpServerUrl,
-  serverName = LANDING_CONFIG.serverName,
-) {
-  return JSON.stringify(
-    {
-      mcpServers: {
-        [serverName]: {
-          url: mcpServerUrl,
-        },
-      },
-    },
-    null,
-    2,
-  );
-}
-
-/**
- * Builds the CLI command for adding the remote MCP server in Claude Code.
- */
-export function buildClaudeCodeCommand(
-  mcpServerUrl,
-  serverName = LANDING_CONFIG.serverName,
-) {
-  return `claude mcp add --transport http ${serverName} ${mcpServerUrl}`;
-}
-
-/**
- * Copies text to the clipboard using the async Clipboard API.
- */
-export async function copyToClipboard(text, clipboard = navigator?.clipboard) {
-  if (!clipboard?.writeText) {
-    return false;
-  }
-  await clipboard.writeText(text);
-  return true;
-}
-
-/**
  * Applies LANDING_CONFIG values to all data-bound elements in the document.
  */
 export function applyLandingConfig(root, config = LANDING_CONFIG) {
-  const mcpUrlElements = root.querySelectorAll("[data-mcp-url]");
-  for (const el of mcpUrlElements) {
-    el.textContent = config.mcpServerUrl;
-  }
-
   const surveyLinks = root.querySelectorAll("[data-survey-link]");
   for (const link of surveyLinks) {
     link.setAttribute("href", config.googleSurveyUrl);
-  }
-
-  const bannerText = root.querySelector("[data-survey-banner-text]");
-  if (bannerText) {
-    bannerText.textContent = config.surveyBannerText;
   }
 
   const surveyCtaElements = root.querySelectorAll("[data-survey-cta-label]");
@@ -66,59 +14,60 @@ export function applyLandingConfig(root, config = LANDING_CONFIG) {
     el.textContent = config.surveyCtaLabel;
   }
 
-  const jsonSnippet = root.querySelector("[data-mcp-json]");
-  if (jsonSnippet) {
-    jsonSnippet.textContent = buildMcpJsonConfig(
-      config.mcpServerUrl,
-      config.serverName,
-    );
+  const mcpRepoLinks = root.querySelectorAll("[data-mcp-repo-link]");
+  for (const link of mcpRepoLinks) {
+    link.setAttribute("href", config.earthdataMcpRepoUrl);
   }
 
-  const claudeCliSnippet = root.querySelector("[data-claude-cli]");
-  if (claudeCliSnippet) {
-    claudeCliSnippet.textContent = buildClaudeCodeCommand(
-      config.mcpServerUrl,
-      config.serverName,
-    );
+  const portalLinks = root.querySelectorAll("[data-earthdata-portal-link]");
+  for (const link of portalLinks) {
+    link.setAttribute("href", config.earthdataPortalUrl);
   }
 }
 
 /**
- * Attaches click handlers to copy buttons using data-copy-target selectors.
+ * Wires up the native <dialog> screenshot lightbox so visitors can tap
+ * any example screenshot to inspect it at full size.
  */
-export function wireCopyButtons(
-  root,
-  { copyFn = copyToClipboard, resetDelayMs = 2000 } = {},
-) {
-  const buttons = root.querySelectorAll("[data-copy-target]");
-  for (const button of buttons) {
-    button.addEventListener("click", async () => {
-      const targetSelector = button.getAttribute("data-copy-target");
-      const target = targetSelector ? root.querySelector(targetSelector) : null;
-      const text = target?.textContent?.trim();
-      if (!text) return;
+export function wireLightbox(root) {
+  const dialog = root.querySelector("#screenshot-lightbox");
+  if (!dialog || typeof dialog.showModal !== "function") return;
 
-      const labelEl = button.querySelector("[data-copy-label]");
-      const defaultLabel = labelEl?.textContent ?? "Copy";
+  const dialogImg = dialog.querySelector("[data-lightbox-img]");
+  const dialogCaption = dialog.querySelector("[data-lightbox-caption]");
+  const closeBtn = dialog.querySelector("[data-lightbox-close]");
+  const triggers = root.querySelectorAll("[data-lightbox-trigger]");
 
-      try {
-        const copied = await copyFn(text);
-        if (copied && labelEl) {
-          labelEl.textContent = "Copied";
-          setTimeout(() => {
-            labelEl.textContent = defaultLabel;
-          }, resetDelayMs);
-        }
-      } catch {
-        // Ignore clipboard permission errors silently
+  for (const trigger of triggers) {
+    trigger.addEventListener("click", () => {
+      const img = trigger.querySelector("img");
+      if (!img || !dialogImg) return;
+
+      dialogImg.src = img.currentSrc || img.src;
+      dialogImg.alt = img.alt;
+      if (dialogCaption) {
+        dialogCaption.textContent =
+          trigger.getAttribute("data-lightbox-caption") || img.alt;
       }
+      dialog.showModal();
     });
   }
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => dialog.close());
+  }
+
+  // Fallback light-dismiss for browsers without `closedby="any"` support.
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
 }
 
 export function initLandingPage(root = document, config = LANDING_CONFIG) {
   applyLandingConfig(root, config);
-  wireCopyButtons(root);
+  wireLightbox(root);
 }
 
 if (typeof document !== "undefined") {

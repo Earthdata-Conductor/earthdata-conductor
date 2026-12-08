@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Earthdata Conductor — Connect to the MCP Server</title>
+    <title>NASA Earthdata in AI Chat — Help Shape What We Build Next</title>
     <meta
       name="description"
-      content="Connect your AI assistant to NASA Earthdata Conductor via the Model Context Protocol (MCP)."
+      content="Help shape the future of NASA Earthdata tools in AI chat. Share your workflow and feedback in our 2–3 minute survey."
     />
     <link
       rel="stylesheet"
@@ -19,42 +19,18 @@
     ></script>
   </head>
   <body>
-    <!-- Top Google Survey Banner -->
-    <terra-banner open variant="primary">
-      <div class="survey-banner-content">
-        <span data-survey-banner-text>
-          Testing Earthdata Conductor? Share your feedback in our quick 2-minute
-          survey.
-        </span>
-        <a
-          class="survey-banner-link"
-          data-survey-link
-          href="https://docs.google.com/forms/d/e/YOUR-SURVEY-ID/viewform"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span data-survey-cta-label>Take the Google Survey</span>
-          <terra-icon
-            name="outline-arrow-top-right-on-square"
-            library="heroicons"
-            font-size="0.95rem"
-          ></terra-icon>
-        </a>
-      </div>
-    </terra-banner>
-
     <!-- Horizon Site Header -->
-    <terra-site-header site-name="Earthdata Conductor">
+    <terra-site-header site-name="NASA Earthdata · AI Exploration">
       <div slot="right">
         <terra-button
           variant="primary"
           size="small"
           data-survey-link
-          href="https://docs.google.com/forms/d/e/YOUR-SURVEY-ID/viewform"
+          href="https://forms.gle/hXDNjAP8kbVerN6n7"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span data-survey-cta-label>Take the Google Survey</span>
+          Take Survey
           <terra-icon
             slot="suffix"
             name="outline-arrow-top-right-on-square"
@@ -65,147 +41,149 @@
     </terra-site-header>
 
     <main class="page-main">
-      <!-- Hero -->
-      <section class="hero">
-        <div class="hero-eyebrow">
-          <terra-badge variant="primary" pill>NASA Earthdata MCP</terra-badge>
-        </div>
-        <h1>Connect Earthdata Conductor to your AI assistant</h1>
+      <!-- Hero & Primary Survey CTA -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <h1 id="hero-heading">
+          Help shape the future of Earthdata tools in AI chat
+        </h1>
         <p class="hero-subtitle">
-          Search NASA Earth science datasets, browse granules, plot time series
-          and maps, and launch Python notebooks directly inside ChatGPT, Claude,
-          or any MCP-compatible client.
+          We're exploring how to bring NASA Earthdata search, interactive maps
+          and plots, and reproducible notebooks into AI tools. Whether you use
+          AI daily or not at all, your feedback guides what we build next.
         </p>
-      </section>
 
-      <!-- MCP Server URL -->
-      <terra-card class="endpoint-card">
-        <span class="endpoint-label">MCP Server Endpoint URL</span>
-        <div class="endpoint-row">
-          <code id="mcp-server-url" class="endpoint-url" data-mcp-url>
-            https://YOUR-SERVER-URL/mcp
-          </code>
+        <div class="hero-actions">
           <terra-button
             variant="primary"
-            size="medium"
-            data-copy-target="#mcp-server-url"
+            size="large"
+            data-survey-link
+            href="https://forms.gle/hXDNjAP8kbVerN6n7"
+            target="_blank"
+            rel="noopener noreferrer"
           >
+            <span data-survey-cta-label>Take the 2–3 Minute Survey</span>
             <terra-icon
-              slot="prefix"
-              name="outline-clipboard-document"
+              slot="suffix"
+              name="outline-arrow-top-right-on-square"
               library="heroicons"
             ></terra-icon>
-            <span data-copy-label>Copy URL</span>
           </terra-button>
+          <span class="survey-meta">
+            Mostly multiple choice &middot; Takes 2&ndash;3 min
+          </span>
         </div>
-        <p class="endpoint-hint">
-          Copy this URL and paste it into your MCP client using the steps below.
-        </p>
-      </terra-card>
+      </section>
 
-      <!-- Connection Instructions -->
+      <!-- Visual Preview -->
+      <section
+        id="exploring"
+        class="section-block"
+        aria-labelledby="exploring-heading"
+      >
+        <div class="section-header">
+          <h2 id="exploring-heading" class="section-heading">
+            Concept preview: Earthdata Conductor
+          </h2>
+          <p class="section-intro">
+            Exploring 2024 Asheville hurricane rainfall directly inside a chat
+            session:
+          </p>
+        </div>
+
+        <div class="screenshots-grid">
+          <figure class="screenshot-card">
+            <button
+              type="button"
+              class="screenshot-trigger"
+              data-lightbox-trigger
+              data-lightbox-caption="1. Find IMERG precipitation data, run a Harmony subsetting job, and plot a rainfall time series in chat."
+              aria-label="Zoom screenshot: Finding IMERG rainfall data and plotting a time series in chat"
+            >
+              <img
+                src="./assets/conductor-timeseries.jpg"
+                alt="Prototype chat interface showing an embedded Harmony subsetting job for IMERG precipitation data and an interactive rainfall time-series plot."
+                width="1024"
+                height="768"
+                decoding="async"
+              />
+              <span class="zoom-hint" aria-hidden="true">
+                <terra-icon
+                  name="outline-magnifying-glass-plus"
+                  library="heroicons"
+                ></terra-icon>
+                Zoom
+              </span>
+            </button>
+            <figcaption class="screenshot-caption">
+              <span class="step-tag">1. Search, subset &amp; plot</span>
+              <p>
+                Find datasets, run a Harmony subset, and plot time series in
+                chat.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card">
+            <button
+              type="button"
+              class="screenshot-trigger"
+              data-lightbox-trigger
+              data-lightbox-caption="2. Inspect the data on an interactive map and launch a runnable Python notebook."
+              aria-label="Zoom screenshot: Interactive precipitation map and generated Python notebook button in chat"
+            >
+              <img
+                src="./assets/conductor-map-notebook.jpg"
+                alt="Prototype chat interface showing an interactive map of precipitation estimates over Asheville, NC, and an Open Notebook button."
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="zoom-hint" aria-hidden="true">
+                <terra-icon
+                  name="outline-magnifying-glass-plus"
+                  library="heroicons"
+                ></terra-icon>
+                Zoom
+              </span>
+            </button>
+            <figcaption class="screenshot-caption">
+              <span class="step-tag">2. Map &amp; open in Python</span>
+              <p>
+                Explore on an interactive map, then export a reproducible Python
+                notebook.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Try Earthdata MCP Today -->
       <terra-card class="section-card">
-        <h2 class="section-title">How to connect</h2>
-        <terra-tabs>
-          <terra-tab slot="nav" panel="chatgpt" active>ChatGPT</terra-tab>
-          <terra-tab slot="nav" panel="claude">Claude</terra-tab>
-          <terra-tab slot="nav" panel="json">Cursor / VS Code / JSON</terra-tab>
-
-          <terra-tab-panel name="chatgpt" active>
-            <ol class="steps-list">
-              <li>
-                Open <strong>ChatGPT</strong> and go to
-                <strong>Settings &rarr; Apps &amp; Connectors</strong>.
-              </li>
-              <li>
-                Enable <strong>Developer mode</strong> (under Advanced settings)
-                if it is not already enabled.
-              </li>
-              <li>
-                Click <strong>Create</strong> (or <strong>Add connector</strong>),
-                give it the name <code>Earthdata Conductor</code>, and paste the
-                <strong>MCP Server Endpoint URL</strong> above.
-              </li>
-              <li>
-                Save the connector, then start a new chat and enable
-                <strong>Earthdata Conductor</strong> from the tools menu.
-              </li>
-            </ol>
-          </terra-tab-panel>
-
-          <terra-tab-panel name="claude">
-            <ol class="steps-list">
-              <li>
-                <strong>Claude.ai / Claude Desktop:</strong> Open
-                <strong>Settings &rarr; Connectors &rarr; Add custom connector</strong>,
-                name it <code>Earthdata Conductor</code>, and paste the
-                <strong>MCP Server Endpoint URL</strong> above.
-              </li>
-              <li>
-                <strong>Claude Code CLI:</strong> Run the command below in your
-                terminal:
-              </li>
-            </ol>
-            <div class="code-block-wrapper">
-              <pre
-                id="claude-cli-snippet"
-                class="code-block"
-                data-claude-cli
-              >claude mcp add --transport http earthdata-conductor https://YOUR-SERVER-URL/mcp</pre>
-              <terra-button
-                class="code-copy-btn"
-                variant="default"
-                size="small"
-                data-copy-target="#claude-cli-snippet"
-              >
-                <span data-copy-label>Copy</span>
-              </terra-button>
-            </div>
-          </terra-tab-panel>
-
-          <terra-tab-panel name="json">
-            <p class="endpoint-hint">
-              Add this entry to your client's MCP configuration file (such as
-              <code>.cursor/mcp.json</code> or VS Code MCP settings):
+        <div class="mcp-card-layout">
+          <div>
+            <h2 class="section-title">Try NASA Earthdata in AI today</h2>
+            <p class="section-copy">
+              The official <strong>NASA Earthdata MCP</strong> project is
+              already bringing Earthdata search and data access to AI
+              assistants—and adopting ideas from this work.
             </p>
-            <div class="code-block-wrapper">
-              <pre id="mcp-json-snippet" class="code-block" data-mcp-json>{
-  "mcpServers": {
-    "earthdata-conductor": {
-      "url": "https://YOUR-SERVER-URL/mcp"
-    }
-  }
-}</pre>
-              <terra-button
-                class="code-copy-btn"
-                variant="default"
-                size="small"
-                data-copy-target="#mcp-json-snippet"
-              >
-                <span data-copy-label>Copy</span>
-              </terra-button>
-            </div>
-          </terra-tab-panel>
-        </terra-tabs>
-      </terra-card>
-
-      <!-- Try Asking -->
-      <terra-card class="section-card">
-        <h2 class="section-title">Example prompts to try</h2>
-        <div class="prompts-grid">
-          <div class="prompt-item">
-            "Find NASA precipitation datasets over Virginia for 2024."
           </div>
-          <div class="prompt-item">
-            "Show a time-series plot of surface temperature over California last
-            summer."
-          </div>
-          <div class="prompt-item">
-            "Show active fire detections in Oregon over the past 24 hours."
-          </div>
-          <div class="prompt-item">
-            "Open my workflow in a runnable Python notebook."
-          </div>
+          <terra-button
+            variant="default"
+            size="medium"
+            data-mcp-repo-link
+            href="https://github.com/nasa/earthdata-mcp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Earthdata MCP on GitHub
+            <terra-icon
+              slot="suffix"
+              name="outline-arrow-top-right-on-square"
+              library="heroicons"
+            ></terra-icon>
+          </terra-button>
         </div>
       </terra-card>
 
@@ -213,9 +191,10 @@
 
       <!-- Footer -->
       <footer class="page-footer">
-        <span>NASA Earthdata Conductor &middot; Built with Terra UI</span>
+        <span>NASA Earthdata &middot; Built with Terra UI</span>
         <div class="footer-links">
           <a
+            data-earthdata-portal-link
             href="https://www.earthdata.nasa.gov/"
             target="_blank"
             rel="noopener noreferrer"
@@ -223,8 +202,16 @@
             NASA Earthdata
           </a>
           <a
+            data-mcp-repo-link
+            href="https://github.com/nasa/earthdata-mcp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Earthdata MCP
+          </a>
+          <a
             data-survey-link
-            href="https://docs.google.com/forms/d/e/YOUR-SURVEY-ID/viewform"
+            href="https://forms.gle/hXDNjAP8kbVerN6n7"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -233,6 +220,29 @@
         </div>
       </footer>
     </main>
+
+    <!-- Native Screenshot Lightbox -->
+    <dialog
+      id="screenshot-lightbox"
+      class="lightbox-dialog"
+      closedby="any"
+      aria-label="Expanded prototype screenshot"
+    >
+      <div class="lightbox-surface">
+        <div class="lightbox-toolbar">
+          <p class="lightbox-caption" data-lightbox-caption></p>
+          <button
+            type="button"
+            class="lightbox-close"
+            data-lightbox-close
+            aria-label="Close expanded screenshot"
+          >
+            &times;
+          </button>
+        </div>
+        <img class="lightbox-img" data-lightbox-img src="" alt="" />
+      </div>
+    </dialog>
 
     <script type="module" src="./app.js"></script>
   </body>
